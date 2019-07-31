@@ -4,7 +4,7 @@
 
 First, you need to identify the frame to process which includes your area of interest. LiCS products are provided for each LiCS-frame. You can see the area of frames, frame IDs, and the number of available interferograms on [COMET-LiCS web](https://comet.nerc.ac.uk/COMET-LiCS-portal/).
 
-Fig
+<img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/comet-lics-web_046D_052.png"  width="600">
 
 ## Prepare Processing Directory
 

@@ -10,5 +10,4 @@ Details can be found in the following pages.
 
 ## Workflow
 
-Fig
-
+<img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/workflow.png"  width="300">
