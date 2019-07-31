@@ -19,7 +19,7 @@ conda install gdal
 ## 1.2. LiCSBAS Module
 
 ```bash
-git clone http://**need_to_edit** <your_LiCSBAS_path>
+git clone https://github.com/yumorishita/LiCSBAS.git <your_LiCSBAS_path>
 ```
 
 Then,
