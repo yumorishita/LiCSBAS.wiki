@@ -27,5 +27,5 @@ Then,
 ```bash
 source <your_LiCSBAS_path>/LiCSBAS/bashrc_LiCSBAS.sh
 ```
-You can write the line above to your ~/.bashrc.
+You can add the line above to your ~/.bashrc.
 

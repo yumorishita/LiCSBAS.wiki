@@ -12,9 +12,32 @@ This script makes a **GeoTIFF** file from an image file (only in float format). 
 
 ## LiCSBAS_cum2flt.py
 
+```bash
+LiCSBAS_cum2flt.py -d yyyymmdd [-i infile] [-o outfile] [-m yyyymmdd] [-r x1:x2/y1:y2] [--mask maskfile] [--png]
+```
+
+This script outputs a float file of cumulative displacement from cum*.h5.
+
 ## LiCSBAS_cum2vel.py
+
+```bash
+LiCSBAS_cum2vel.py [-s yyyymmdd] [-e yyyymmdd] [-i infile] [-o outfile] [-r x1:x2/y1:y2] [--mask maskfile] [--png]
+```
+
+This script calculates velocity and its standard deviation from cum*.h5 and outputs them as a float file.
 
 ## LiCSBAS_cum2tstxt.py
 
+```bash
+LiCSBAS_cum2tstxt.py [-p x/y] [-g lon/lat] [-i cumfile] [-o tsfile] [-r x1:x2/y1:y2] [--mask maskfile]
+```
+
+This script outputs a txt file of time series of displacement at a specified point from cum*.h5.
+
 ## LiCSBAS_mask_flt.py
 
+```bash
+LiCSBAS_mask_flt.py -i infile -m maskfile [-o outfile]
+```
+
+This script masks a float file using a mask file.

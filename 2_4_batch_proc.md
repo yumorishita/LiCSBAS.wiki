@@ -8,7 +8,7 @@ To prepare the script,
 copy_batch_LiCSBAS.sh
 ```
 
-will copy `batch_LiCSBAS.sh` to your current directory. Edit the `batch_LiCSBAS.sh` to set starting/ending steps and optional parameters. Then run
+will copy `batch_LiCSBAS.sh` to your current working directory. Edit the `batch_LiCSBAS.sh` to set starting/ending steps and other optional parameters. Then run
 
 ```bash
 ./batch_LiCSBAS.sh

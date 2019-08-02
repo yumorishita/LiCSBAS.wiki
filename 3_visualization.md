@@ -10,7 +10,7 @@ LiCSBAS_disp_img.py -i image_file -p par_file [-c SCM5.roma_r] [--cmin None] [--
 
 This script displays an image file (only in float format).
 
-Fig
+<img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/disp_img_insar.png"  width="300">  <img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/disp_img_roma.png"  width="300"> 
 
 ## LiCSBAS_plot_ts.py
 
@@ -20,5 +20,5 @@ LiCSBAS_plot_ts.py [-i cum[_filt].h5] [--i2 cum*.h5] [-d results_dir] [-m yyyymm
 
 This script displays the velocity, cumulative displacement, and noise indices, and plots the time series of displacement. You can interactively change the displayed image/area and select a point for the time series plot. The reference area can also be changed by right dragging.
 
-Fig
+<img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/sample_vel.png"  height="350"> <img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/sample_ts.png"  height="350">
 
