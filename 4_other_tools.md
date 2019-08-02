@@ -34,6 +34,14 @@ LiCSBAS_cum2tstxt.py [-p x/y] [-g lon/lat] [-i cumfile] [-o tsfile] [-r x1:x2/y1
 
 This script outputs a txt file of time series of displacement at a specified point from cum*.h5.
 
+## LiCSBAS_get_value_geo.py
+
+```bash
+LiCSBAS_get_value_geo.py -i infile -p dempar -l locfile [-o outfile]
+```
+
+This script gets values from a float file at specified points in geographical coordinates. Average values of surrounding 9 pixels are also output.
+
 ## LiCSBAS_mask_flt.py
 
 ```bash
