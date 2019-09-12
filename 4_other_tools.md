@@ -13,7 +13,7 @@ This script makes a **GeoTIFF** file from an image file (only in float format). 
 ## LiCSBAS_cum2flt.py
 
 ```bash
-LiCSBAS_cum2flt.py -d yyyymmdd [-i infile] [-o outfile] [-m yyyymmdd] [-r x1:x2/y1:y2] [--mask maskfile] [--png]
+LiCSBAS_cum2flt.py -d yyyymmdd [-i infile] [-o outfile] [-m yyyymmdd] [-r x1:x2/y1:y2] [--vstd] [--sin] [--mask maskfile] [--png]
 ```
 
 This script outputs a float file of cumulative displacement from cum*.h5.
