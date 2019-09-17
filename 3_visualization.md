@@ -22,3 +22,12 @@ This script displays the velocity, cumulative displacement, and noise indices, a
 
 <img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/sample_vel.png"  height="250"> <img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/sample_ts.png"  height="250">
 
+## LiCSBAS_profile.py
+
+```bash
+LiCSBAS_profile.py -i infile -p dempar [-r x1,y1/x2,y2] [-g lon1,lat1/lon2,lat2] [-o outfile] [--bigendian] [--nodisplay]
+```
+
+This script gets a profile data between two points specified in geographical coordinates or xy coordinates from a float file. A quick look image is displayed and a text file and kml file are output. 
+
+<img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/profile.png"  height="250">
