@@ -1,5 +1,5 @@
 1. [Installation](https://github.com/yumorishita/LiCSBAS/wiki/1_Installation)
-2. [Running LiCSBAS](https://github.com/yumorishita/LiCSBAS/wiki/2_0_workflow)
+2. [Running LiCSBAS & Quick Start](https://github.com/yumorishita/LiCSBAS/wiki/2_0_workflow)
    1. [Identify Frame ID](https://github.com/yumorishita/LiCSBAS/wiki/2_1_Identify_frame)
    2. [Step 01-05: Prepare Stack of UNW Data](https://github.com/yumorishita/LiCSBAS/wiki/2_2_step01_5)
    3. [Step 11-16: Time Series Processing](https://github.com/yumorishita/LiCSBAS/wiki/2_3_step11_16)

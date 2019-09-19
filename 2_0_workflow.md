@@ -2,7 +2,7 @@
 
 ## Quick Start
 
-Make a working directory with the frame ID of interest and move, e.g.,
+Make a working directory with the [frame ID of interest](https://github.com/yumorishita/LiCSBAS/wiki/2_1_Identify_frame) and move, e.g.,
 
 ```
 mkdir 124D_04855_131313
@@ -42,7 +42,7 @@ You can display the derived time series and velocity:
 LiCSBAS_plot_ts.py -i TS_GEOCml1clip/cum_filt.h5 &
 ```
 
-<img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/sample_vel.png"  height="250"><img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/sample_ts.png"  height="250">
+<img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/sample_vel.png"  height="250"><img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/sample_ts.png"  height="250"> 
 
 To improve the result, edit parameters in `batch_LiCSBAS.sh` and re-run it.
 
