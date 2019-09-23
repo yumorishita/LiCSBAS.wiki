@@ -1,6 +1,6 @@
 # 2.4. Batch Processing
 
-You can run all steps throughout using `batch_LiCSBAS.sh`.
+You can run all steps sequentially using `batch_LiCSBAS.sh`.
 
 To prepare the script,
 
