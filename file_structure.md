@@ -1,6 +1,6 @@
 # File Structure
 
-## Input for Step11 or Step 03-05 (Output of Step 02)
+## Input for Step 11 or Step 03-05 (Output of Step 02)
 
 | Name                              | Format | Contents                                                |
 | --------------------------------- | :----: | ------------------------------------------------------- |
@@ -9,7 +9,7 @@
 | │   ├── yyyymmdd_yyyymmdd.cc      | float  | Coherence                                               |
 | │   ├── yyyymmdd_yyyymmdd.unw     | float  | Unwrapped interferogram                                 |
 | │   └── yyyymmdd_yyyymmdd.unw.png |  png   | Quick look of unw                                       |
-| ├── yyyymmdd_yyyymmdd/            |        |                                                         |
+| ├── yyyymmdd_yyyymmdd/            |  dir   |                                                         |
 | ├── ...                           |        |                                                         |
 | ├── EQA.dem_par                   |  text  | Parameters of equiangular geographical coordinates      |
 | ├── slc.mli.par                   |  text  | Parameters of interferograms                            |
@@ -52,7 +52,7 @@ radar_frequency: 5405000000.0 Hz
 ## Output of Step 11-16
 
 | Name                                                |      Format      | Output<br />of Step | Contents                                                     |
-| --------------------------------------------------- | :--------------: | ------------------- | ------------------------------------------------------------ |
+| --------------------------------------------------- | :--------------: | :-------------------: | ------------------------------------------------------------ |
 | TS_GEOCml1/                                         |       dir        | 11                  |                                                              |
 | ├── 11bad_ifg_ras/                                  |       dir        | 11                  |                                                              |
 | │   └── yyyymmdd_yyyymmdd.unw.png                   |       png        | 11                  | png of bad ifg at Step 11                                    |
