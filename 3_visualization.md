@@ -5,7 +5,7 @@ For more details of the commands, use -h option to see the usage.
 ## LiCSBAS_disp_img.py
 
 ```bash
-LiCSBAS_disp_img.py -i image_file -p par_file [-c SCM5.roma_r] [--cmin None] [--cmax None] [--auto_crange 99] [--cycle 3] [--bigendian] [--png [pngname]]
+LiCSBAS_disp_img.py -i image_file -p par_file [-c SCM5.roma_r] [--cmin None] [--cmax None] [--auto_crange 99] [--cycle 3] [--bigendian] [--png pngname] [--kmz kmzname]
 ```
 
 This script displays an image file (only in float format).

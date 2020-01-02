@@ -7,4 +7,5 @@
    5. [For COMET Users](https://github.com/yumorishita/LiCSBAS/wiki/2_5_comet)
 3. [Visualisation Tools](https://github.com/yumorishita/LiCSBAS/wiki/3_visualization)
 4. [Other Tools](https://github.com/yumorishita/LiCSBAS/wiki/4_other_tools)
+5. [File Structure](https://github.com/yumorishita/LiCSBAS/wiki/file_structure)
 

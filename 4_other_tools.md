@@ -37,7 +37,7 @@ This script outputs a txt file of time series of displacement at a specified poi
 ## LiCSBAS_get_value_geo.py
 
 ```bash
-LiCSBAS_get_value_geo.py -i infile -p dempar -l locfile [-o outfile]
+LiCSBAS_get_value_geo.py -i infile -p dempar -l locfile [-o outfile] [--win_size 3] [--bigendian]
 ```
 
 This script gets values from a float file at specified points in geographical coordinates. Average values of surrounding 9 pixels are also output.
