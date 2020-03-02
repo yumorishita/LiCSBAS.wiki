@@ -4,7 +4,7 @@ For more details of the commands, use -h option to see the usage.
 
 ## LiCSBAS_disp_img.py
 
-```bash
+```
 LiCSBAS_disp_img.py -i image_file -p par_file [-c cmap] [--cmin float] [--cmax float] [--auto_crange float]  [--cycle float] [--bigendian] [--png pngname] [--kmz kmzname]
 
  -i  Input image file in float32 or uint8
@@ -29,7 +29,7 @@ This script displays an image file.
 
 ## LiCSBAS_plot_ts.py
 
-```bash
+```
 LiCSBAS_plot_ts.py [-i cum[_filt].h5] [--i2 cum*.h5] [-d results_dir] [-m yyyymmdd] [-r x1:x2/y1:y2] [-p x/y] [-c cmap] [--nomask] [--vmin float] [--vmax float] [--auto_crange float] [--dmin float] [--dmax float] [--ylen float]
 
  -i    Input cum hdf5 file (Default: ./cum_filt.h5 or ./cum.h5)
@@ -60,7 +60,7 @@ This script displays the velocity, cumulative displacement, and noise indices, a
 
 ## LiCSBAS_profile.py
 
-```bash
+```
 LiCSBAS_profile.py -i infile -p dempar [-r x1,y1/x2,y2] [-g lon1,lat1/lon2,lat2] [-o outfile] [--bigendian] [--nodisplay]
 
  -i  Input file (float, little endian)
@@ -81,7 +81,7 @@ This script gets a profile data between two points specified in geographical coo
 
 ## LiCSBAS_plot_network.py
 
-```bash
+```
 LiCSBAS_plot_network.py -i ifg_list -b bperp_list [-o outpngfile] [-r bad_ifg_list] [--not_plot_bad]
 
  -i  Text file of ifg list (format: yyymmdd_yyyymmdd)

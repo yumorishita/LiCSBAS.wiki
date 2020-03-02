@@ -4,7 +4,7 @@ For more details of the commands, use -h option to see the usage.
 
 ## LiCSBAS_flt2geotiff.py
 
-```bash
+```
 LiCSBAS_flt2geotiff.py -i infile -p dempar [-o outfile] [--zero2nan] [--nan2zero] [--a_nodata num] [--bigendian]
 
  -i  Path to input file (float, little endian)
@@ -21,7 +21,7 @@ This script makes a GeoTIFF file from an image file (only in float32 format). Th
 
 ## LiCSBAS_cum2flt.py
 
-```bash
+```
 LiCSBAS_cum2flt.py -d yyyymmdd [-i infile] [-o outfile] [-m yyyymmdd] [-r x1:x2/y1:y2] [--mask maskfile] [--png]
 
  -d  Date to be output
@@ -39,7 +39,7 @@ This script outputs a float32 file of cumulative displacement from cum*.h5.
 
 ## LiCSBAS_cum2vel.py
 
-```bash
+```
 LiCSBAS_cum2vel.py [-s yyyymmdd] [-e yyyymmdd] [-i infile] [-o outfile] [-r x1:x2/y1:y2] [--vstd] [--sin] [--mask maskfile] [--png]
 
  -s  Start date of period to calculate velocity (Default: first date)
@@ -60,7 +60,7 @@ This script calculates velocity and its standard deviation from cum\*.h5 and out
 
 ## LiCSBAS_cum2tstxt.py
 
-```bash
+```
 LiCSBAS_cum2tstxt.py [-p x/y] [-g lon/lat] [-i cumfile] [-o tsfile] [-r x1:x2/y1:y2] [--mask maskfile]
 
  -p  x/y coordinate of a point to be output (index range 0 to width-1)
@@ -79,7 +79,7 @@ This script outputs a txt file of time series of displacement at a specified poi
 
 ## LiCSBAS_get_value_geo.py
 
-```bash
+```
 LiCSBAS_get_value_geo.py -i infile -p dempar -l locfile [-o outfile] [--win_size int] [--bigendian]
 
  -i  Input file (float, little endian, geocoded)
@@ -95,7 +95,7 @@ This script gets values (and x/y coordinates) from a float32 file at specified p
 
 ## LiCSBAS_mask_flt.py
 
-```bash
+```
 LiCSBAS_mask_flt.py -i infile -m maskfile [-o outfile]
 
  -i  Path to input float file

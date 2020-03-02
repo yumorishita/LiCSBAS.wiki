@@ -4,7 +4,7 @@
 
 Make a working directory with the [frame ID of interest](https://github.com/yumorishita/LiCSBAS/wiki/2_1_Identify_frame) and move, e.g.,
 
-```
+```bash
 mkdir 124D_04855_131313
 cd 124D_04855_131313
 ```

@@ -10,7 +10,7 @@ First, you need to identify the frame to process which includes your area of int
 
 Once you identified the frame ID to process and confirmed that the sufficient interferograms are available on the frame, make a processing directory and change to the directory, e.g., if the frame ID is 039A_05373_131313,
 
-```
+```bash
 mkdir 039A_05373_131313
 cd 039A_05373_131313
 ```
