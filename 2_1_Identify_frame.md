@@ -2,7 +2,7 @@
 
 ## Identify Frame ID on COMET-LiCS Web
 
-First, you need to identify the frame to process which includes your area of interest. LiCS products are provided for each LiCS-frame. You can see the area of frames, frame IDs, and the number of available interferograms on [COMET-LiCS web](https://comet.nerc.ac.uk/COMET-LiCS-portal/).
+First, you need to identify the frame to process which includes your area of interest. LiCSAR products are provided on a predefined LiCSAR frame basis. You can see the area of frames, frame IDs, and the number of available interferograms on the [COMET-LiCS web portal](https://comet.nerc.ac.uk/COMET-LiCS-portal/).
 
 <img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/comet-lics-web_039A_053.png"  width="600">
 

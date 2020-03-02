@@ -9,13 +9,13 @@ module load licsar_framebatch
 source /gws/smf/j04/nceo_geohazards/software/condalics/load_condalics.rc
 ```
 
-## Skip Step 01
+## Skip Step 0-1
 
 ### Use your results of licsar_framebatch
 
-You don't have to download a bunch of GeoTIFF files at step 01 because they exist in your licsar_framebatch processing directory (after `framebatch_06_geotiffs.sh`).
+You don't have to download a bunch of GeoTIFF files at Step 0-1 because they exist in your licsar_framebatch processing directory (after `framebatch_06_geotiffs.sh`).
 
-First, to update a *baselines* file published on COMET-LiCS web, run
+First, to update a *baselines* file published on COMET-LiCS web portal, run
 
 ```bash
 update_bperp_file.sh
@@ -23,7 +23,7 @@ update_bperp_file.sh
 
 in you frame directory. 
 
-Then **just start from step 02 at your frame directory**. Step 02 will use GeoTIFF data in GEOC directory and automatically download only **geo.[ENU].tif* and *baselines* from COMET-LiCS web.
+Then **just start from Step 0-2 at your frame directory**. Step 0-2 will use GeoTIFF data in GEOC directory and automatically download only **geo.[ENU].tif* and *baselines* from the COMET-LiCS web portal.
 
 ### Use published data on COMET-LiCS web
 
@@ -32,10 +32,21 @@ If you would like to use already published data on COMET-LiCS web, you can skip 
 To prepare the GeoTIFF and other files at your working directory,
 
 ```bash
+FRAME=<your_frameID>
+TRACK="$(echo $FRAME | cut -c1-3 | bc)"
+FRAMEdir="$LiCSAR_public/$TRACK/$FRAME"
 mkdir GEOC
 cd GEOC
-ln -s $LiCSAR_public/<track>/<frameID>/products/* ./
-cp $LiCSAR_public/<track>/<frameID>/metadata/*geo.[ENU].tif ./
-cp $LiCSAR_public/<track>/<frameID>/metadata/baselines ./
+# For old structure (till Mar 2020?)
+ln -sf $FRAMEdir/products/20* ./
+ln -sf $(ls $FRAMEdir/products/epochs/20*/*.geo.mli.tif | head -1) ./${FRAME}.geo.mli.tif 
+
+# For new structure (after Mar 2020?)
+ln -sf $FRAMEdir/interferograms/20* ./  # New structure
+ln -sf $(ls $FRAMEdir/epochs/20*/*.geo.mli.tif | head -1) ./${FRAME}.geo.mli.tif 
+
+cp $FRAMEdir/metadata/*geo.[ENU].tif ./
+cp $FRAMEdir/metadata/*geo.hgt.tif ./
+cp $FRAMEdir/metadata/baselines ./
 ```
 

@@ -2,25 +2,25 @@
 
 ## Input for Step 11 or Step 03-05 (Output of Step 02)
 
-| Name                              | Format | Contents                                                |
-| --------------------------------- | :----: | ------------------------------------------------------- |
-| GEOCml1/                          |  dir   |                                                         |
-| ├── yyyymmdd_yyyymmdd/            |  dir   |                                                         |
-| │   ├── yyyymmdd_yyyymmdd.cc      | float  | Coherence                                               |
-| │   ├── yyyymmdd_yyyymmdd.unw     | float  | Unwrapped interferogram                                 |
-| │   └── yyyymmdd_yyyymmdd.unw.png |  png   | Quick look of unw                                       |
-| ├── yyyymmdd_yyyymmdd/            |  dir   |                                                         |
-| ├── ...                           |        |                                                         |
-| ├── EQA.dem_par                   |  text  | Parameters of equiangular geographical coordinates      |
-| ├── slc.mli.par                   |  text  | Parameters of interferograms                            |
-| [├── slc.mli]                     | float  | Multilook intensity (MLI) image                         |
-| [├── slc.mli.png]                 |  png   | Quick look of MLI                                       |
-| [├── hgt]                         | float  | Height image based on DEM                               |
-| [├── hgt.png]                     |  png   | Quick look of hgt                                       |
-| [├── baselines]                   |  text  | Perpendicular baselines<br />Used for network plot      |
-| [├── E.geo]                       | float  | East component of LOS unit vector                       |
-| [├── N.geo]                       | float  | North component of LOS unit vector                      |
-| [└── U.geo]                       | float  | Upward component of LOS unit vector<br />Used in Step03 |
+| Name                              |     Format      | Contents                                                |
+| --------------------------------- | :-------------: | ------------------------------------------------------- |
+| GEOCml1/                          |       dir       |                                                         |
+| ├── yyyymmdd_yyyymmdd/            |       dir       |                                                         |
+| │   ├── yyyymmdd_yyyymmdd.cc      | uint8 (float32) | Coherence                                               |
+| │   ├── yyyymmdd_yyyymmdd.unw     |     float32     | Unwrapped interferogram                                 |
+| │   └── yyyymmdd_yyyymmdd.unw.png |       png       | Quick look of unw                                       |
+| ├── yyyymmdd_yyyymmdd/            |       dir       |                                                         |
+| ├── ...                           |                 |                                                         |
+| ├── EQA.dem_par                   |      text       | Parameters of equiangular geographical coordinates      |
+| ├── slc.mli.par                   |      text       | Parameters of interferograms                            |
+| [├── slc.mli]                     |      float32      | Multilook intensity (MLI) image                         |
+| [├── slc.mli.png]                 |       png       | Quick look of MLI                                       |
+| [├── hgt]                         |      float32      | Height image based on DEM                               |
+| [├── hgt.png]                     |       png       | Quick look of hgt                                       |
+| [├── baselines]                   |      text       | Perpendicular baselines<br />Used for network plot      |
+| [├── E.geo]                       |      float32      | East component of LOS unit vector                       |
+| [├── N.geo]                       |      float32      | North component of LOS unit vector                      |
+| [└── U.geo]                       |      float32      | Upward component of LOS unit vector<br />Used in Step03 |
 
 [├── ] : optional
 
@@ -73,22 +73,27 @@ radar_frequency: 5405000000.0 Hz
 | │   ├── bad_loop_png/                               |       dir        | 12                  |                                                              |
 | │   │   └── **yyyymmdd_yyyymmdd_yyyymmdd_loop.png** |       png        | 12                  | png of bad loop                                              |
 | │   ├── **loop_info.txt**                           |       text       | 12                  | Statistics of loop closure check                             |
-| │   └── loop_ph_rms_masked[.png]                    | float<br />[png] | 12                  | RMS of all loop phases used for selection of preliminary reference (and quick look) |
-| │   └── loop_png/                                   |       dir        | 12                  |                                                              |
+| │   └── loop_ph_rms_masked[.png]                    | float32<br />[png] | 12                  | RMS of all loop phases used for selection of preliminary reference (and quick look) |
+| │   └── good_loop_png/                              |       dir        | 12                  |                                                              |
 | │   │   └── **yyyymmdd_yyyymmdd_yyyymmdd_loop.png** |       png        | 12                  | png of good loop                                             |
 | ├── 12no_loop_ifg_ras/                              |       dir        | 12                  |                                                              |
 | │   └── yyyymmdd_yyyymmdd.unw.png                   |       png        | 12                  | png of ifg without loops                                     |
 | ├── 13increment/                                    |       dir        | 13                  |                                                              |
-| [│   ├── yyyymmdd_yyyymmdd.increment]               |      float       | 13                  | Incremental displacement                                     |
+| [│   ├── yyyymmdd_yyyymmdd.increment]               |      float32       | 13                  | Incremental displacement                                     |
 | │   └── yyyymmdd_yyyymmdd.increment.png             |       png        | 13                  | png of increment                                             |
 | ├── 13resid/                                        |       dir        | 13                  |                                                              |
-| [│   ├── yyyymmdd_yyyymmdd.res]                     |      float       | 13                  | Residual of SB inversion for each ifg                        |
+| [│   ├── yyyymmdd_yyyymmdd.res]                     |      float32       | 13                  | Residual of SB inversion for each ifg                        |
 | │   └── yyyymmdd_yyyymmdd.res.png                   |       png        | 13                  | png of res                                                   |
-| ├── 16filt/                                         |       dir        | 16                  |                                                              |
-| [│   ├── yyyymmdd_yyyymmdd_filt]                    |      float       | 16                  | Filtered incremental displacement                            |
-| │   ├── yyyymmdd_yyyymmdd_filt.png                  |       png        | 16                  | png of filt                                                  |
-| [│   └── yyyymmdd_filt]                             |      float       | 16                  | Filtered cumulative displacement                             |
-| │   └── yyyymmdd_filt.png                           |       png        | 16                  | png of filt                                                  |
+| ├── 16filt_cum/                                     |       dir        | 16                  | Filtering for cumulative displacement |
+| [│   └── **yyyymmdd_deramp.png**]                   |        png         |         16          | png of deramping                                             |
+| [│   └── **yyyymmdd_hgt_linear.png**]               |        png         |         16          | png of topography-correlated noise reduction                 |
+| [│   └── **yyyymmdd_hgt_corr.png**] |      png      | 16               | png of correlation between hgt and phase                     |
+| │   └── **yyyymmdd_filt.png**                       |       png        | 16                  | png of filtering                                         |
+| ├── 16filt_increment | dir | 16 | Filtering for incremental displacement |
+| [│   └── yyyymmdd_yyyymmdd_deramp.png]              |        png         |         16          | png of deramping                                             |
+| [│   └── yyyymmdd_yyyymmdd_hgt_linear.png]          |        png         |         16          | png of topography-correlated noise reduction                 |
+| [│   └── yyyymmdd_yyyymmdd_hgt_corr.png]            |        png         |         16          | png of correlation between hgt and phase                     |
+| │   ├── yyyymmdd_yyyymmdd_filt.png | png | 16 | png of filt |
 | ├── **cum_filt.h5**                                 |       hdf5       | 16                  | Filtered cumulative displacement and other metadata          |
 | ├── **cum.h5**                                      |       hdf5       | 13                  | Unfiltered cumulative displacement and other metadata        |
 | ├── info/                                           |       dir        | 11                  |                                                              |
@@ -98,13 +103,21 @@ radar_frequency: 5405000000.0 Hz
 | │   ├── 12bad_ifg_cand.txt                          |       text       | 12                  | List of bad ifg candidates identified at Step 12             |
 | │   ├── 12bad_ifg.txt                               |       text       | 12                  | List of bad ifgs identified at Step 12                       |
 | │   ├── 12network_gap_info.txt                      |       text       | 12                  | Network gap information                                      |
+| [│   ├── 12no_loop_ifg.txt] | text | 12 | List of ifgs with no loop |
+| │   ├── 12ref.txt | text | 12 | Coordinates of preliminary reference point |
 | │   ├── 12removed_image.txt                         |       text       | 12                  | List of removed images identified at Step 12                 |
+| │   ├── 13parameters.txt | text | 13 | Processing parameters at Step 1-3 |
+| │   ├── 13ref.txt | text | 13 | Coordinates of  reference point determined ad Step 1-3 |
+| │   ├── 13ref.kml | kml | 13 | kml of reference point |
 | │   ├── 13resid.txt                                 |       text       | 13                  | List of RMS of residuals                                     |
+| │   ├── 13rms_cum_wrt_med[.png] | float32 | 13 | RMS of cum wrt median used for ref selection |
 | │   ├── 13used_image.txt                            |       text       | 13                  | List of images used for SB inversion at Step 13              |
-| │   ├── EQA.dem_par                                 |       text       | 11                  | Parameters of equiangular geographical coordinates           |
-| │   ├── parameters.txt                              |       text       | 13                  | Processing parameters                                        |
-| │   ├── ref.kml                                     |       kml        | 12                  | kml of preliminary reference point                           |
-| │   ├── ref.txt                                     |       text       | 12                  | Coordinates of preliminary reference point                   |
+| │   ├── 15parameters.txt | text | 15 | Processing parameters at Step 1-5 |
+| │   ├── 16parameters.txt | text | 16 | Processing parameters at Step 1-6 |
+| │   ├── 16ref.txt | text | 16 | Coordinates of  reference point determined ad Step 1-6 |
+| │   ├── 16ref.kml                                   |        kml         |         16          | kml of reference point                                       |
+| │   ├── 16rms_cum_wrt_med[.png]                     |      float32       |         16          | RMS of filtered cum wrt median used for ref selection        |
+| │   ├── EQA.dem_par                                 |        text        |         11          | Parameters of equiangular geographical coordinates           |
 | │   └── slc.mli.par                                 |       text       | 11                  | Parameters of interferograms                                 |
 | ├── mask_ts_masked.png                              |       png        | 15                  | Preview of masking at Step 15 with masked noise indices      |
 | ├── **mask_ts.png**                                 |       png        | 15                  | Preview of masking at Step 15                                |
@@ -119,24 +132,24 @@ radar_frequency: 5405000000.0 Hz
 | │   ├── network13_nobad.png                         |       png        | 13                  | SB network without bad ifgs identified at Step 11-12         |
 | │   └── **network13.png**                           |       png        | 13                  | SB network with bad ifgs denoted by red lines                |
 | └── results/                                        |       dir        | 11                  |                                                              |
-| ├── coh_avg[.png]                                   |      float       | 12                  | Average of coherence (and quick look)                        |
-| [   ├── hgt[.png]]                                  |      float       | 11                  | Height (and quick look)                                      |
-| ├── mask[.png]                                      |      float       | 15                  | Mask (and quick look)                                        |
-| ├── maxTlen[.png]                                   |      float       | 13                  | Maximum time length of connected network (and quick look)    |
-| ├── n_gap[.png]                                     |      float       | 13                  | Number of gaps in network (and quick look)                   |
-| ├── n_ifg_noloop[.png]                              |      float       | 13                  | Number of interferograms with no loops (and quick look)      |
-| ├── n_loop_err[.png]                                |      float       | 12                  | Number of unclosed loops (and quick look)                    |
-| ├── n_unw[.png]                                     |      float       | 12                  | Number of used unwrapped data (and quick look)               |
-| ├── resid_rms[.png]                                 |      float       | 13                  | RMS of residuals in SB inversion (and quick look)            |
-| [   ├── slc.mli[.png]]                              |      float       | 11                  | MLI (and quick look)                                         |
-| ├── stc[.png]                                       |      float       | 14                  | Spatiotemporal consistency (and quick look)                  |
-| ├── vel[.png]                                       |      float       | 13                  | Velocity (and quick look)                                    |
-| ├── vel.filt[.png]                                  |      float       | 16                  | Velocity for filtered time series (and quick look)           |
-| ├── vel.filt.mskd[.png]                             |      float       | 16                  | Masked velocity for filtered time series (and quick look)    |
-| ├── vel.mskd[.png]                                  |      float       | 15                  | Masked velocity (and quick look)                             |
-| ├── vintercept[.png]                                |      float       | 13                  | Intercept of linear model (and quick look)                   |
-| ├── vintercept.filt[.png]                           |      float       | 16                  | Intercept of linear model for filtered time series (and quick look) |
-| ├── vintercept.filt.mskd[.png]                      |      float       | 16                  | Masked intercept of linear model for filtered time series (and quick look) |
-| └── vstd[.png]                                      |      float       | 14                  | STD of velocity (and quick look)                             |
+| ├── coh_avg[.png]                                   |      float32       | 12                  | Average of coherence (and quick look)                        |
+| [   ├── hgt[.png]]                                  |      float32       | 11                  | Height (and quick look)                                      |
+| ├── mask[.png]                                      |      float32       | 15                  | Mask (and quick look)                                        |
+| ├── maxTlen[.png]                                   |      float32       | 13                  | Maximum time length of connected network (and quick look)    |
+| ├── n_gap[.png]                                     |      float32       | 13                  | Number of gaps in network (and quick look)                   |
+| ├── n_ifg_noloop[.png]                              |      float32       | 13                  | Number of interferograms with no loops (and quick look)      |
+| ├── n_loop_err[.png]                                |      float32       | 12                  | Number of unclosed loops (and quick look)                    |
+| ├── n_unw[.png]                                     |      float32       | 12                  | Number of used unwrapped data (and quick look)               |
+| ├── resid_rms[.png]                                 |      float32       | 13                  | RMS of residuals in SB inversion (and quick look)            |
+| [   ├── slc.mli[.png]]                              |      float32       | 11                  | MLI (and quick look)                                         |
+| ├── stc[.png]                                       |      float32       | 14                  | Spatiotemporal consistency (and quick look)                  |
+| ├── vel[.png]                                       |      float32       | 13                  | Velocity (and quick look)                                    |
+| ├── vel.filt[.png]                                  |      float32       | 16                  | Velocity for filtered time series (and quick look)           |
+| ├── vel.filt.mskd[.png]                             |      float32       | 16                  | Masked velocity for filtered time series (and quick look)    |
+| ├── vel.mskd[.png]                                  |      float32       | 15                  | Masked velocity (and quick look)                             |
+| ├── vintercept[.png]                                |      float32       | 13                  | Intercept of linear model (and quick look)                   |
+| ├── vintercept.filt[.png]                           |      float32       | 16                  | Intercept of linear model for filtered time series (and quick look) |
+| ├── vintercept.filt.mskd[.png]                      |      float32       | 16                  | Masked intercept of linear model for filtered time series (and quick look) |
+| └── vstd[.png]                                      |      float32       | 14                  | STD of velocity (and quick look)                             |
 
 [├── ] : optional, **bold**: important files that should be checked
