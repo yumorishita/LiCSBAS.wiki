@@ -24,13 +24,12 @@ GEOCmldir="GEOCml${nlook}"	# If start from 11 or later after doing 03-05, use e.
 check_only="n" # y/n. If y, not run scripts and just show commands to be done
 
 logdir="log"
-log="$logdir/$(date +%Y%m%d%H%M)batch_LiCSBAS_${start_step}_${end_step}.log"
+log="$logdir/$(date +%Y%m%d%H%M)$(basename $0 .sh)_${start_step}_${end_step}.log"
 
 ### Optional steps (03-05) ###
 do03op_GACOS="n"	# y/n
 do04op_mask="n"	# y/n
 do05op_clip="y"	# y/n
-p03_ztddir="GACOS"	# Path to the dir containing GACOS data (*.ztd and *.ztd.rsc)
 p04_mask_range=""	# e.g. 10:100/20:200 (ix start from 0)
 p04_mask_range_file=""	# Name of file containing range list
 p05_clip_range=""	# e.g. 10:100/20:200 (ix start from 0)
@@ -42,28 +41,31 @@ p11_coh_thre=""	# default: 0.1
 p12_loop_thre=""	# default: 1.5 rad
 p15_coh_thre=""	# default: 0.05
 p15_n_unw_r_thre=""	# default: 1.5
-p15_vstd_thre=""	# default: 10 mm/yr
+p15_vstd_thre=""	# default: 100 mm/yr
 p15_maxTlen_thre=""	# default: 1 yr
-p15_n_gap_thre="5"	# default: 10
+p15_n_gap_thre=""	# default: 10
 p15_stc_thre=""	# default: 5 mm
 p15_n_ifg_noloop_thre=""	# default: 10
 p15_n_loop_err_thre=""	# default: 5
 p15_resid_rms_thre=""	# default: 2 mm
 p16_filtwidth_km=""	# default: 2 km
 p16_filtwidth_yr=""	# default: avg_interval*3 yr
-p16_deg_deramp=""	#1, bl, or 2. default: no deramp
-
+p16_deg_deramp=""	# 1, bl, or 2. default: no deramp
+p16_hgt_linear="n"	# y/n. default: n
 
 ### Less frequently used options. If blank, use default. ###
-p01_frame="124D_04855_131313"	# e.g. 021D_04972_131213 
+p01_frame="124D_04854_171313"	# e.g. 021D_04972_131213 
 p01_start_date="20160909"	# default: 20141001
 p01_end_date="20180508"	# default: today
+p01_get_gacos="n" # y/n 
 p02_GEOCdir=""	# default: GEOC
 p02_GEOCmldir=""	# default: GEOCml$nlook
 p02_frame=""	# e.g. 021D_04972_131213
+order_op03_05="03 04 05"	# can change order e.g., 05 03 04
 p03_inGEOCmldir=""	# default: $GEOCmldir
 p03_outGEOCmldir_suffix="" # default: GACOS
-p03_fillhole="n"	# y/n. default: n
+p03_fillhole="y"	# y/n. default: n
+p03_gacosdir=""	# default: GACOS
 p04_inGEOCmldir=""	# default: $GEOCmldir
 p04_outGEOCmldir_suffix="" # default: mask
 p05_inGEOCmldir=""      # default: $GEOCmldir
@@ -86,7 +88,10 @@ p15_TSdir=""    # default: TS_$GEOCmldir
 p15_vmin=""	# default: auto (mm/yr)
 p15_vmax=""	# default: auto (mm/yr)
 p15_keep_isolated="n"	# y/n. default: n
+p15_noautoadjust="n" # y/n. default: n
 p16_TSdir=""    # default: TS_$GEOCmldir
+p16_hgt_min=""	# default: 200 (m)
+p16_hgt_max=""  # default: 10000 (m)
 p16_nomask="n"	# y/n. default: n
 
 
@@ -106,6 +111,7 @@ if [ $start_step -le 01 -a $end_step -ge 01 ];then
   if [ ! -z $p01_frame ];then p01_op="$p01_op -f $p01_frame"; fi
   if [ ! -z $p01_start_date ];then p01_op="$p01_op -s $p01_start_date"; fi
   if [ ! -z $p01_end_date ];then p01_op="$p01_op -e $p01_end_date"; fi
+  if [ $p01_get_gacos == "y" ];then p01_op="$p01_op --get_gacos"; fi
 
   if [ $check_only == "y" ];then
     echo "LiCSBAS01_get_geotiff.py $p01_op"
@@ -131,7 +137,10 @@ if [ $start_step -le 02 -a $end_step -ge 02 ];then
   fi
 fi
 
-if [ $start_step -le 03 -a $end_step -ge 03 ];then
+## Optional steps
+for step in $order_op03_05; do ##1
+
+if [ $step -eq 03 -a $start_step -le 03 -a $end_step -ge 03 ];then
   if [ $do03op_GACOS == "y" ]; then
     p03_op=""
     if [ ! -z $p03_inGEOCmldir ];then inGEOCmldir="$p03_inGEOCmldir";
@@ -140,7 +149,7 @@ if [ $start_step -le 03 -a $end_step -ge 03 ];then
     if [ ! -z $p03_outGEOCmldir_suffix ];then outGEOCmldir="$inGEOCmldir$p03_outGEOCmldir_suffix";
       else outGEOCmldir="${inGEOCmldir}GACOS"; fi
     p03_op="$p03_op -o $outGEOCmldir"
-    if [ ! -z $p03_ztddir ];then p03_op="$p03_op -z $p03_ztddir"; fi
+    if [ ! -z $p03_gacosdir ];then p03_op="$p03_op -g $p03_gacosdir"; fi
     if [ $p03_fillhole == "y" ];then p03_op="$p03_op --fillhole"; fi
 
     if [ $check_only == "y" ];then
@@ -154,7 +163,7 @@ if [ $start_step -le 03 -a $end_step -ge 03 ];then
   fi
 fi
 
-if [ $start_step -le 04 -a $end_step -ge 04 ];then
+if [ $step -eq 04 -a $start_step -le 04 -a $end_step -ge 04 ];then
   if [ $do04op_mask == "y" ]; then
     p04_op=""
     if [ ! -z $p04_inGEOCmldir ];then inGEOCmldir="$p04_inGEOCmldir";
@@ -167,7 +176,7 @@ if [ $start_step -le 04 -a $end_step -ge 04 ];then
     if [ ! -z $p04_mask_range_file ];then p04_op="$p04_op -f $p04_mask_range_file"; fi
 
     if [ $check_only == "y" ];then
-      echo "LiCSBAS.py $p04_op"
+      echo "LiCSBAS04op_mask_unw.py $p04_op"
     else
       LiCSBAS04op_mask_unw.py $p04_op 2>&1 | tee -a $log
       if [ ${PIPESTATUS[0]} -ne 0 ];then exit 1; fi
@@ -177,7 +186,7 @@ if [ $start_step -le 04 -a $end_step -ge 04 ];then
   fi
 fi
 
-if [ $start_step -le 05 -a $end_step -ge 05 ];then
+if [ $step -eq 05 -a $start_step -le 05 -a $end_step -ge 05 ];then
   if [ $do05op_clip == "y" ]; then
     p05_op=""
     if [ ! -z $p05_inGEOCmldir ];then inGEOCmldir="$p05_inGEOCmldir";
@@ -199,6 +208,8 @@ if [ $start_step -le 05 -a $end_step -ge 05 ];then
     GEOCmldir="$outGEOCmldir"
   fi
 fi
+
+done ##1
 
 ### Determine name of TSdir
 TSdir="TS_$GEOCmldir"
@@ -285,6 +296,7 @@ if [ $start_step -le 15 -a $end_step -ge 15 ];then
   if [ ! -z $p15_vmin ];then p15_op="$p15_op --vmin $p15_vmin"; fi
   if [ ! -z $p15_vmax ];then p15_op="$p15_op --vmax $p15_vmax"; fi
   if [ $p15_keep_isolated == "y" ];then p15_op="$p15_op --keep_isolated"; fi
+  if [ $p15_noautoadjust == "y" ];then p15_op="$p15_op --noautoadjust"; fi
 
   if [ $check_only == "y" ];then
     echo "LiCSBAS15_mask_ts.py $p15_op"
@@ -301,6 +313,9 @@ if [ $start_step -le 16 -a $end_step -ge 16 ];then
   if [ ! -z $p16_filtwidth_km ];then p16_op="$p16_op -s $p16_filtwidth_km"; fi
   if [ ! -z $p16_filtwidth_yr ];then p16_op="$p16_op -y $p16_filtwidth_yr"; fi
   if [ ! -z $p16_deg_deramp ];then p16_op="$p16_op -r $p16_deg_deramp"; fi
+  if [ $p16_hgt_linear == "y" ];then p16_op="$p16_op --hgt_linear"; fi
+  if [ ! -z $p16_hgt_min ];then p16_op="$p16_op --hgt_min $p16_hgt_min"; fi
+  if [ ! -z $p16_hgt_max ];then p16_op="$p16_op --hgt_max $p16_hgt_max"; fi
   if [ $p16_nomask == "y" ];then p16_op="$p16_op --nomask"; fi
 
   if [ $check_only == "y" ];then
