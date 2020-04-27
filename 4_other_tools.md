@@ -58,6 +58,45 @@ LiCSBAS_cum2vel.py [-s yyyymmdd] [-e yyyymmdd] [-i infile] [-o outfile] [-r x1:x
 
 This script calculates velocity and its standard deviation from cum\*.h5 and outputs them as a float32 file. Amplitude and time offset of the annual displacement can also be calculated by --sin option.
 
+## LiCSBAS_color_geotiff.py
+
+```
+LiCSBAS_color_geotiff.py -i infile [-c cmap] [-o outfile] [--cmin float] [--cmax float] [--n_color int] [--no_colorbar]
+
+ -i  Input data GeoTIFF file
+ -c  Colormap name (Default: SCM.roma_r. See below for available colormap)
+     - https://matplotlib.org/tutorials/colors/colormaps.html
+     - http://www.fabiocrameri.ch/colourmaps.php (e.g., SCM.roma)
+     - insar (n_color=16)
+ -o  Output colored GeoTIFF file (Default: [infile%.tif].cmap_cmin_cmax.tif)
+ --cmin|cmax  Min|max values of color (Default: None (auto))
+ --n_color    Number of rgb quantization levels (Default: 256)
+ --no_colorbar   Do not create colorbar image (name: cmap_cmin_cmax.pdf)
+```
+
+This script creates a colored GeoTIFF from a data GeoTIFF.
+
+## LiCSBAS_contour.py
+
+```
+LiCSBAS_contour.py -i geotiff -c cont_int [-q cut_nodes] [-o contfile] [-a attrib] [--nodata float] [--no_zero] [--color_n colorcode] [--color_p colorcode] [--color_0 colorcode] [--width float] [--opacity float]
+
+ -i  Input GeoTIFF file
+ -c  Contour interval
+ -q  Do not draw contours with less nodes than this number (Default: 10)
+ -o  Output contour GeoJSON file (Default: [geotiff%.tif].cont.geojson)
+ -a  Name for the attribute (good to include unit) (Default: geotiff file name)
+ --nodata  Nodata value (Default: nan)
+ --no_zero  Do not draw contours with 0
+ --color_[n|p|0]  Color code of contours with negative, positive, 0 values.
+    (e.g., --color_n "#0000ff" --color_p "#ff0000", blue for negative and red for positive)
+    (Default: "#000000" (black) for all) 
+ --width  Width of contour lines (Default: 2)
+ --opacity Opacity of contour lines (Default: 0.5)
+```
+
+This script draws contours from a GeoTIFF file and output a GeoJSON file (with GSImaps style).
+
 ## LiCSBAS_cum2tstxt.py
 
 ```
