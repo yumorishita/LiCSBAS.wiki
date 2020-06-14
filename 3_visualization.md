@@ -58,6 +58,10 @@ This script displays the velocity, cumulative displacement, and noise indices, a
 
 <img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/sample_vel.png"  height="250"> <img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/sample_ts.png"  height="250">
 
+[Demonstration Video](https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/LiCSBAS_plot_ts.py_demo_small.gif)
+
+[Demonstration Video (High resolution mp4, 20MB)](https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/LiCSBAS_plot_ts.py_demo.mp4)
+
 ## LiCSBAS_profile.py
 
 ```
