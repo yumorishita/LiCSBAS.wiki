@@ -22,7 +22,8 @@ This script makes a GeoTIFF file from an image file (only in float32 format). Th
 ## LiCSBAS_cum2flt.py
 
 ```
-LiCSBAS_cum2flt.py -d yyyymmdd [-i infile] [-o outfile] [-m yyyymmdd] [-r x1:x2/y1:y2] [--mask maskfile] [--png]
+LiCSBAS_cum2flt.py -d yyyymmdd [-i infile] [-o outfile] [-m yyyymmdd] [-r x1:x2/y1:y2]
+     [--ref_geo lon1/lon2/lat1/lat2] [--mask maskfile] [--png] 
 
  -d  Date to be output
  -i  Path to input cum file (Default: cum_filt.h5)
@@ -31,6 +32,7 @@ LiCSBAS_cum2flt.py -d yyyymmdd [-i infile] [-o outfile] [-m yyyymmdd] [-r x1:x2/
  -r  Reference area (Default: same as info/*ref.txt)
      Note: x1/y1 range 0 to width-1, while x2/y2 range 1 to width
      0 for x2/y2 means all. (i.e., 0:0/0:0 means whole area).
+ --ref_geo  Reference area in geographical coordinates.
  --mask  Path to mask file for ref phase calculation (Default: No mask)
  --png   Make png file (Default: Not make png)
 ```
@@ -40,7 +42,8 @@ This script outputs a float32 file of cumulative displacement from cum*.h5.
 ## LiCSBAS_cum2vel.py
 
 ```
-LiCSBAS_cum2vel.py [-s yyyymmdd] [-e yyyymmdd] [-i infile] [-o outfile] [-r x1:x2/y1:y2] [--vstd] [--sin] [--mask maskfile] [--png]
+LiCSBAS_cum2vel.py [-s yyyymmdd] [-e yyyymmdd] [-i infile] [-o outfile] [-r x1:x2/y1:y2]
+    [--ref_geo lon1/lon2/lat1/lat2] [--vstd] [--sin] [--mask maskfile] [--png] 
 
  -s  Start date of period to calculate velocity (Default: first date)
  -e  End date of period to calculate velocity (Default: last date)
@@ -49,6 +52,7 @@ LiCSBAS_cum2vel.py [-s yyyymmdd] [-e yyyymmdd] [-i infile] [-o outfile] [-r x1:x
  -r  Reference area (Default: same as info/*ref.txt)
      Note: x1/y1 range 0 to width-1, while x2/y2 range 1 to width
      0 for x2/y2 means all. (i.e., 0:0/0:0 means whole area).
+ --ref_geo  Reference area in geographical coordinates.
  --vstd  Calculate vstd (Default: No)
  --sin   Add sin (annual) funcsion to linear model (Default: No)
          *.amp and *.dt (time difference wrt Jan 1) are output
@@ -79,7 +83,9 @@ This script creates a colored GeoTIFF from a data GeoTIFF.
 ## LiCSBAS_contour.py
 
 ```
-LiCSBAS_contour.py -i geotiff -c cont_int [-q cut_nodes] [-o contfile] [-a attrib] [--nodata float] [--no_zero] [--color_n colorcode] [--color_p colorcode] [--color_0 colorcode] [--width float] [--opacity float]
+LiCSBAS_contour.py -i geotiff -c cont_int [-q cut_nodes] [-o contfile] [-a attrib] 
+     [--nodata float] [--no_zero] [--color_n colorcode] [--color_p colorcode]
+     [--color_0 colorcode] [--width float] [--opacity float]
 
  -i  Input GeoTIFF file
  -c  Contour interval
@@ -100,7 +106,8 @@ This script draws contours from a GeoTIFF file and output a GeoJSON file (with G
 ## LiCSBAS_cum2tstxt.py
 
 ```
-LiCSBAS_cum2tstxt.py [-p x/y] [-g lon/lat] [-i cumfile] [-o tsfile] [-r x1:x2/y1:y2] [--mask maskfile]
+LiCSBAS_cum2tstxt.py [-p x/y] [-g lon/lat] [-i cumfile] [-o tsfile] [-r x1:x2/y1:y2]
+    [--ref_geo lon1/lon2/lat1/lat2] [--mask maskfile]
 
  -p  x/y coordinate of a point to be output (index range 0 to width-1)
  -g  Lon/Lat of a point to be output
@@ -109,6 +116,7 @@ LiCSBAS_cum2tstxt.py [-p x/y] [-g lon/lat] [-i cumfile] [-o tsfile] [-r x1:x2/y1
  -r  Reference area (Default: same as info/*ref.txt)
      Note: x1/y1 range 0 to width-1, while x2/y2 range 1 to width
      0 for x2/y2 means all. (i.e., 0:0/0:0 means whole area).
+ --ref_geo  Reference area in geographical coordinates.
  --mask  Path to mask file for ref calculation (Default: No mask)
 
  Note: either -p or -g must be specified.
