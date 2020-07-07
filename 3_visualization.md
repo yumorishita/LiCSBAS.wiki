@@ -16,7 +16,7 @@ LiCSBAS_disp_img.py -i image_file -p par_file [-c cmap] [--cmin float] [--cmax f
      - insar
      (Default: SCM.roma_r, reverse of SCM.roma)
  --cmin|cmax    Min|max values of color (Default: None (auto))
- --auto_crange  % of color range used for automatic determinatin (Default: 99)
+ --auto_crange  % of color range used for automatic determination (Default: 99)
  --cycle        Value*2pi/cycle only if cyclic cmap (i.e., insar or SCM.*O*)
                 (Default: 3 (6pi/cycle))
  --bigendian    If input file is in big endian
@@ -35,11 +35,12 @@ LiCSBAS_plot_ts.py [-i cum[_filt].h5] [--i2 cum*.h5] [-m yyyymmdd] [-d results_d
     [-u U.geo] [-r x1:x2/y1:y2] [--ref_geo lon1/lon2/lat1/lat2] [-p x/y] 
     [--p_geo lon/lat] [-c cmap] [--nomask] [--vmin float] [--vmax float] 
     [--auto_crange float] [--dmin float] [--dmax float] [--ylen float]
+    [--ts_png pngfile]
 
  -i    Input cum hdf5 file (Default: ./cum_filt.h5 or ./cum.h5)
  --i2  Input 2nd cum hdf5 file
        (Default: cum.h5 if -i cum_filt.h5, otherwise none)
- -m    Master (reference) date for time-seires (Default: first date)
+ -m    Reference (master) date for time series (Default: first date)
  -d    Directory containing noise indices (e.g., mask, coh_avg, etc.)
        (Default: "results" at the same dir as cum[_filt].h5)
  -u    Input U.geo file to show incidence angle (Default: ../GEOCml*/U.geo)
@@ -47,7 +48,7 @@ LiCSBAS_plot_ts.py [-i cum[_filt].h5] [--i2 cum*.h5] [-m yyyymmdd] [-d results_d
        0 for x2/y2 means all. (i.e., 0:0/0:0 means whole area).
  --ref_geo   Initial reference area in geographical coordinates.
  -p    Initial selected point for time series plot (Default: ref point)
- --p_geo     Initial selected point in geogrphical coordinates.
+ --p_geo     Initial selected point in geographical coordinates.
  -c    Color map for velocity and cumulative displacement
        - https://matplotlib.org/tutorials/colors/colormaps.html
        - http://www.fabiocrameri.ch/colourmaps.php
@@ -56,9 +57,10 @@ LiCSBAS_plot_ts.py [-i cum[_filt].h5] [--i2 cum*.h5] [-m yyyymmdd] [-d results_d
  --vmin|vmax  Min|max values of color for velocity map (Default: auto)
  --dmin|dmax  Min|max values of color for cumulative displacement map
               (Default: auto)
- --auto_crange  Percentage of color range used for automatic determinatin
+ --auto_crange  Percentage of color range used for automatic determination
               (Default: 99 %)
  --ylen       Y Length of time series plot in mm (Default: auto)
+ --ts_png     Output png file of time series plot (not display interactive viewers)
 ```
 
 This script displays the velocity, cumulative displacement, and noise indices, and plots the time series of displacement. You can interactively change the displayed image/area and select a point for the time series plot. The reference area can also be changed by right dragging.
