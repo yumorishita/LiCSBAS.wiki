@@ -16,6 +16,17 @@ One of the easiest ways to prepare the environment is installing **[Anaconda](ht
 ```bash
 conda install gdal
 ```
+Otherwise you can use [Miniconda](https://docs.conda.io/en/latest/miniconda.html) (minimal installer for conda) and [LiCSBAS.yml](https://github.com/yumorishita/LiCSBAS/blob/master/LiCSBAS.yml) to install only the required modules. After installing Miniconda,
+
+```bash
+conda env create -f LiCSBAS.yml
+conda activate licsbas
+```
+
+will create and activate an "licsbas" environment (see also [Managing environments](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#creating-an-environment-from-an-environment-yml-file)). 
+
+To install Anaconda or Miniconda, [pyenv](https://github.com/pyenv/pyenv) is one of the easiest ways.
+
 ## 1.2. LiCSBAS Module
 
 ```bash
@@ -28,5 +39,4 @@ Then,
 ```bash
 source <your_LiCSBAS_path>/LiCSBAS/bashrc_LiCSBAS.sh
 ```
-You can add the line above to your ~/.bashrc.
-
+You may add the line above to your ~/.bashrc.
