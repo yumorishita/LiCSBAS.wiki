@@ -54,4 +54,4 @@ Then,
 ```bash
 source <your_LiCSBAS_path>/LiCSBAS/bashrc_LiCSBAS.sh
 ```
-You may add the line above to your ~/.bashrc.
+You may add the line above to your ~/.bashrc or ~/.bash_profile.
