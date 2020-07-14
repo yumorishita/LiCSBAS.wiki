@@ -25,7 +25,22 @@ conda activate licsbas
 
 will create and activate an "licsbas" environment (see also [Managing environments](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#creating-an-environment-from-an-environment-yml-file)). 
 
-To install Anaconda or Miniconda, [pyenv](https://github.com/pyenv/pyenv) is one of the easiest ways.
+To install Anaconda or Miniconda, [pyenv](https://github.com/pyenv/pyenv) is one of the easiest ways. If you are not familiar with configuring the python environment, just run the following commands in bash:
+
+```bash
+### Intall pyenv
+git clone https://github.com/pyenv/pyenv.git ~/.pyenv
+echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bash_profile
+echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bash_profile
+echo -e 'if command -v pyenv 1>/dev/null 2>&1; then\n  eval "$(pyenv init -)"\nfi' >> ~/.bash_profile
+source ~/.bash_profile
+### Intall miniconda and licsbas environment
+pyenv install miniconda3-latest
+pyenv shell miniconda3-latest
+wget https://raw.githubusercontent.com/yumorishita/LiCSBAS/master/LiCSBAS.yml
+conda env create -f LiCSBAS.yml
+pyenv global miniconda3-latest/envs/licsbas
+```
 
 ## 1.2. LiCSBAS Module
 
