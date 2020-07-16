@@ -5,9 +5,9 @@
 LiCSBAS needs following modules in Python3.
 - astropy
 - beautifulsoup4
-- matplotlib
 - gdal
 - h5py
+- matplotlib
 - numpy
 - requests
 - statsmodels
@@ -28,11 +28,13 @@ will create and activate an "licsbas" environment (see also [Managing environmen
 To install Anaconda or Miniconda without being root, [pyenv](https://github.com/pyenv/pyenv) is one of the easiest ways. If you are not familiar with configuring the python environment, just run the following commands in bash:
 
 ```bash
-### Install pyenv
+### Install pyenv and pyenv-virtualenv
 git clone https://github.com/pyenv/pyenv.git ~/.pyenv
+git clone https://github.com/pyenv/pyenv-virtualenv.git ~/.pyenv/plugins/pyenv-virtualenv
 echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bash_profile
 echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bash_profile
 echo -e 'if command -v pyenv 1>/dev/null 2>&1; then\n  eval "$(pyenv init -)"\nfi' >> ~/.bash_profile
+echo 'eval "$(pyenv virtualenv-init -)"' >> ~/.bash_profile
 source ~/.bash_profile
 ### Install miniconda and licsbas environment
 pyenv install miniconda3-latest
