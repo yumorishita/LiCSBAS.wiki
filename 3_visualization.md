@@ -5,8 +5,9 @@ For more details of the commands, use -h option to see the usage.
 ## LiCSBAS_disp_img.py
 
 ```
-LiCSBAS_disp_img.py -i image_file -p par_file [-c cmap] [--cmin float] [--cmax float]
-    [--auto_crange float]  [--cycle float] [--bigendian] [--png pngname] [--kmz kmzname]
+LiCSBAS_disp_img.py -i image_file -p par_file [-c cmap] [--cmin float]
+  [--cmax float] [--auto_crange float] [--cycle float] [--nodata float]
+  [--bigendian] [--png pngname] [--kmz kmzname]
 
  -i  Input image file in float32 or uint8
  -p  Parameter file containing width and length (e.g., EQA.dem_par or mli.par)
@@ -19,6 +20,7 @@ LiCSBAS_disp_img.py -i image_file -p par_file [-c cmap] [--cmin float] [--cmax f
  --auto_crange  % of color range used for automatic determination (Default: 99)
  --cycle        Value*2pi/cycle only if cyclic cmap (i.e., insar or SCM.*O*)
                 (Default: 3 (6pi/cycle))
+ --nodata       Nodata value (Default: 0)
  --bigendian    If input file is in big endian
  --png          Save png (pdf etc also available) instead of displaying
  --kmz          Save kmz (need EQA.dem_par for -p option)
