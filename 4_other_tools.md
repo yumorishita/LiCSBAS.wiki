@@ -17,7 +17,11 @@ LiCSBAS_flt2geotiff.py -i infile -p dempar [-o outfile] [--zero2nan] [--nan2zero
  --bigendian  If input file is in big endian
 ```
 
-This script makes a GeoTIFF file from an image file (only in float32 format). The geotiff file can be read by a GIS software (e.g., QGIS) and used to make a figure. Nan will be regarded as NoDataValue as default. 0 can be replaced with nan.
+This script makes a GeoTIFF file from an image file (only in float32 format). The GeoTIFF file can be read by a GIS software (e.g., QGIS) and used to make a figure. Nan will be regarded as NoDataValue as default. 0 can be replaced with nan.
+
+The GeoTIFF file can be further converted to various formats, e.g., [GMT](https://www.generic-mapping-tools.org/)-compatible [NetCDF](https://gdal.org/drivers/raster/netcdf.html#raster-netcdf) by
+
+`gdal_translate -of NetCDF data.tiff data.grd` and [ASCII Gridded XYZ](https://gdal.org/drivers/raster/xyz.html#raster-xyz) by `gdal_translate -of XYZ data.tiff data.xyz` or `gdal2xyz.py data.tiff data.xyz`.  For more formats, please see [Raster drivers](https://gdal.org/drivers/raster/index.html) of GDAL.
 
 ## LiCSBAS_cum2flt.py
 

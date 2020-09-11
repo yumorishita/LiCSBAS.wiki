@@ -111,3 +111,14 @@ LiCSBAS_plot_network.py -i ifg_list -b bperp_list [-o outpngfile] [-r bad_ifg_li
 This script creates a png file (or in other formats) of SB network. A Gap of the network are denoted by a black vertical line if a gap exist. Bad ifgs can be denoted by red lines.
 
 <img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/network.png"  height="250">
+
+## [Prototype] LiCSBAS_out2nc.py
+
+Prototype code available [here](https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/documents/LiCSBAS_out2nc.py), thanks to Dr. Milan Lazecký.
+
+This script outputs a standard NetCDF4 file using LiCSBAS results, which can be directly read by QGIS. Modules xarray and rioxarray are required. A QGIS plugin "Temporal/Spectral Profile Tool" can plot the time series at an selected point.
+
+<img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/TSProfileTool1.png"  width="700">
+
+<img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/TSProfileTool2.png"  width="700">
+

@@ -18,11 +18,11 @@ copy_batch_LiCSBAS.sh
 then edit the copied `batch_LiCSBAS.sh` , e.g., for Campi Flegrei from September 2016 to May 2018:
 
 ```
----Line32---
+---Line33---
 do05op_clip="y"       # y/n
----Line36---
+---Line38---
 p05_clip_range_geo="14.03/14.22/40.78/40.90"  # e.g. 130.11/131.12/34.34/34.6 (in deg)
----Line58-59---
+---Line60-61---
 p01_start_date="20160909"     # default: 20141001
 p01_end_date="20180508"       # default: today
 ------
