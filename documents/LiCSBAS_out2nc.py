@@ -11,12 +11,13 @@ This script outputs a standard NetCDF4 file using LiCSBAS results
 Usage
 =====
 LiCSBAS_out2nc.py [-i infile] [-o outfile] [-m yyyymmdd]
-     [--ref_geo lon1/lon2/lat1/lat2]
+     [--ref_geo lon1/lon2/lat1/lat2] [--clip_geo lon1/lon2/lat1/lat2]
 
  -i  Path to input cum file (Default: cum_filt.h5)
  -o  Output netCDF4 file (Default: output.nc)
  -m  Master (reference) date (Default: first date)
  --ref_geo  Reference area in geographical coordinates as: lon1/lon2/lat1/lat2
+ --clip_geo  Area to clip in geographical coordinates as: lon1/lon2/lat1/lat2
  
  TODO:
  --mask  Path to mask file for ref phase calculation (Default: No mask)
@@ -126,7 +127,7 @@ def loadall2cube(cumfile):
     #cube['bperp'] = bperpxr
     cube.rio.set_spatial_dims(x_dim="lon", y_dim="lat", inplace=True)
     cube.rio.write_crs("EPSG:4326", inplace=True)
-    
+    cube = cube.sortby(['time','lon','lat'])
     return cube
 
 #not in use now
@@ -163,7 +164,7 @@ def main(argv=None):
     #%% Read options
     try:
         try:
-            opts, args = getopt.getopt(argv[1:], "hi:o:m:r:", ["help",  "ref_geo=", "mask="])
+            opts, args = getopt.getopt(argv[1:], "hi:o:m:r:c:", ["help",  "clip_geo=", "ref_geo=", "mask="])
         except getopt.error as msg:
             raise Usage(msg)
         for o, a in opts:
@@ -179,9 +180,14 @@ def main(argv=None):
             elif o == '-r':
                 refarea = a
                 print('ref area in radar coords not implemented yet')
+            elif o == '--clip_geo':
+                cliparea_geo = a
+                minclipx, maxclipx, minclipy, maxclipy = cliparea_geo.split('/')
+                minclipx, maxclipx, minclipy, maxclipy = float(minclipx), float(maxclipx), float(minclipy), float(maxclipy)
             elif o == '--ref_geo':
                 refarea_geo = a
                 minrefx, maxrefx, minrefy, maxrefy = refarea_geo.split('/')
+                minrefx, maxrefx, minrefy, maxrefy = float(minrefx), float(maxrefx), float(minrefy), float(maxrefy)
             elif o == '--mask':
                 maskfile = a
 
@@ -208,7 +214,7 @@ def main(argv=None):
     #reference it
     if refarea_geo:
         #ref = cube.rio.clip_box(minrefx, minrefy, maxrefx, maxrefy)
-        ref = cube.sel(lon=slice(float(minrefx), float(maxrefx)), lat=slice(float(minrefy), float(maxrefy)))
+        ref = cube.sel(lon=slice(minrefx, maxrefx), lat=slice(minrefy, maxrefy))
         if len(ref.vel) == 0:
             print('warning, no points in the reference area - will export without referencing')
         else:
@@ -219,6 +225,9 @@ def main(argv=None):
             for v in refcoh.data_vars.variables:
                 cube[v] = cube[v] - refcoh[v].median(["lat", "lon"])
     
+    #only now will clip - this way the reference area can be outside the clip, if needed
+    if cliparea_geo:
+        cube = cube.sel(lon=slice(minclipx, maxclipx), lat=slice(minclipy, maxclipy))
     
     #masked = maskit(clipped)
     #masked['vel_filt'] = clipped['vel_filt']
@@ -227,9 +236,10 @@ def main(argv=None):
     #masked.to_netcdf(outfile)
 
     #just to make sure it is written..
+    #check if it does not invert data!
     cube.rio.set_spatial_dims(x_dim="lon", y_dim="lat", inplace=True)
     cube.rio.write_crs("EPSG:4326", inplace=True)
-    cube.to_netcdf(outfile)
+    cube.to_netcdf(outfile, encoding={'time': {'dtype': 'i4'}})
 
     #%% Finish
     elapsed_time = time.time()-start
