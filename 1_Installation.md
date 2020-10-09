@@ -13,11 +13,15 @@ LiCSBAS needs following modules in Python3.
 - requests
 - statsmodels
 
+### 1.1.1. Using Anaconda
+
 One of the easiest ways to prepare the environment is installing **[Anaconda](https://www.anaconda.com/distribution/)**. Anaconda includes all required modules **except gdal**. After installing Anaconda, install gdal, e.g., by
 
 ```bash
 conda install gdal
 ```
+
+### 1.1.2. Using Miniconda and LiCSBAS.yml
 
 Otherwise you can use [Miniconda](https://docs.conda.io/en/latest/miniconda.html) (minimal installer for conda) and [LiCSBAS.yml](https://github.com/yumorishita/LiCSBAS/blob/master/LiCSBAS.yml) to install only the required modules. After installing Miniconda,
 
@@ -28,11 +32,15 @@ conda activate licsbas
 
 will create and activate an "licsbas" environment (see also [Managing environments](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#creating-an-environment-from-an-environment-yml-file)). 
 
+### 1.1.3. Install in existing virtual environment
+
 If you have already created the virtual environment for LiCSBAS, you can install the required modules using [LiCSBAS_requirements.txt](https://raw.githubusercontent.com/yumorishita/LiCSBAS/master/LiCSBAS_requirements.txt) by:
 
 ```
 conda install --file LiCSBAS_requirements.txt
 ```
+
+### 1.1.4. Install from Anaconda or Miniconda without being root
 
 To install Anaconda or Miniconda without being root, [pyenv](https://github.com/pyenv/pyenv) is one of the easiest ways. If you are not familiar with configuring the python environment, just run the following commands in bash:
 
@@ -67,3 +75,13 @@ source <your_LiCSBAS_path>/LiCSBAS/bashrc_LiCSBAS.sh
 ```
 
 You may add the line above to your ~/.bashrc or ~/.bash_profile.
+
+## 1.3. Check Install
+
+To check if the install is OK or not, run:
+
+```bash
+LiCSBAS_check_install.py
+```
+
+If `LiCSBAS install is OK` is displayed at the bottom line, the install is OK.
