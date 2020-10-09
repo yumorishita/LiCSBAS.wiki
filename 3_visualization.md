@@ -112,6 +112,29 @@ This script creates a png file (or in other formats) of SB network. A Gap of the
 
 <img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/network.png"  height="250">
 
+## LiCSBAS_color_geotiff2tiles.py
+
+```
+LiCSBAS_color_geotiff2tiles.py -i infile [-o outdir] [--zmin int] [--zmax int]
+ [--xyz] [--n_para int] 
+ -i  Input color GeoTIFF file
+ -o  Output directory containing XYZ tiles (Default: infile%.tif)
+ --zmin  Minimum zoom level to render (Default: 5)
+ --zmax  Maximum zoom level to render (Default: auto, see below)
+         17 (pixel spacing <=   5m)
+         16 (pixel spacing <=  10m)
+         15 (pixel spacing <=  20m)
+         14 (pixel spacing <=  40m)
+         13 (pixel spacing <=  80m)
+         12 (pixel spacing <= 160m)
+         11 (pixel spacing >  160m)
+ --xyz     Output XYZ tiles instead of TMS (opposite Y)
+ --n_para  Number of parallel processing (Default: # of usable CPU)
+           Available only in gdal>=2.3
+```
+
+This script generates directory with TMS tiles using [gdal2tiles.py](https://gdal.org/programs/gdal2tiles.html).
+
 ## [Prototype] LiCSBAS_out2nc.py
 
 Prototype code available [here](https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/documents/LiCSBAS_out2nc.py), thanks to Dr. Milan Lazecký.
@@ -121,4 +144,3 @@ This script outputs a standard NetCDF4 file using LiCSBAS results, which can be 
 <img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/TSProfileTool1.png"  width="700">
 
 <img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS/images/TSProfileTool2.png"  width="700">
-
