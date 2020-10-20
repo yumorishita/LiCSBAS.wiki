@@ -118,7 +118,8 @@ This script creates a png file (or in other formats) of SB network. A Gap of the
 LiCSBAS_color_geotiff2tiles.py -i infile [-o outdir] [--zmin int] [--zmax int]
  [--xyz] [--n_para int] 
  -i  Input color GeoTIFF file
- -o  Output directory containing XYZ tiles (Default: infile%.tif)
+ -o  Output directory containing XYZ tiles
+     (Default: tiles_[infile%.tif], '.' will be replaced with '_')
  --zmin  Minimum zoom level to render (Default: 5)
  --zmax  Maximum zoom level to render (Default: auto, see below)
          17 (pixel spacing <=   5m)
