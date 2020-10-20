@@ -116,7 +116,8 @@ This script creates a png file (or in other formats) of SB network. A Gap of the
 
 ```
 LiCSBAS_color_geotiff2tiles.py -i infile [-o outdir] [--zmin int] [--zmax int]
- [--xyz] [--n_para int] 
+ [--xyz] [--n_para int]
+
  -i  Input color GeoTIFF file
  -o  Output directory containing XYZ tiles
      (Default: tiles_[infile%.tif], '.' will be replaced with '_')
