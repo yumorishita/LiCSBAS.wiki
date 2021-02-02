@@ -10,6 +10,7 @@ LiCSBAS needs following modules in Python3.
 - h5py
 - matplotlib
 - numpy
+- psutil
 - requests
 - statsmodels
 
