@@ -87,25 +87,35 @@ This script creates a colored GeoTIFF from a data GeoTIFF.
 ## LiCSBAS_contour.py
 
 ```
-LiCSBAS_contour.py -i geotiff -c cont_int [-q cut_nodes] [-o contfile] [-a attrib] 
-     [--nodata float] [--no_zero] [--color_n colorcode] [--color_p colorcode]
-     [--color_0 colorcode] [--width float] [--opacity float]
+LiCSBAS_contour.py -i geotiff -c cont_int [-q cut_nodes] [-o contfile]
+ [-a attrib] [-s smoothing_length] [--nodata float] [--no_zero]
+ [--color_n colorcode] [--color_p colorcode] [--color_0 colorcode]
+ [--width float] [--opacity float]
 
  -i  Input GeoTIFF file
  -c  Contour interval
  -q  Do not draw contours with less nodes than this number (Default: 10)
  -o  Output contour GeoJSON file (Default: [geotiff%.tif].cont.geojson)
- -a  Name for the attribute (good to include unit) (Default: geotiff file name)
+ -a  Name for the attribute (good to include unit)
+     (Default: geotiff file name)
+ -s  Smoothing length in km (Default: 0; no smoothing)
+     Note that the shapely module must be installed to use this option.
  --nodata  Nodata value (Default: nan)
  --no_zero  Do not draw contours with 0
- --color_[n|p|0]  Color code of contours with negative, positive, 0 values.
-    (e.g., --color_n "#0000ff" --color_p "#ff0000", blue for negative and red for positive)
-    (Default: "#000000" (black) for all) 
+ --color_0  Color code of contours with 0 values (Default: #000000 (black))
+ --color_n  Color code of contours with negative values.
+            (Default: #0000ff (blue))
+ --color_p  Color code of contours with positive values.
+            (Default: #ff0000 (red))
  --width  Width of contour lines (Default: 2)
  --opacity Opacity of contour lines (Default: 0.5)
+
+Note:
+ - color_[n|p|0], width and opacity have an effect in GSI Maps, not in QGIS.
+ - Rocommend reducing n_node to < 10000 by -q and -s options for GSIMaps.
 ```
 
-This script draws contours from a GeoTIFF file and output a GeoJSON file (with GSImaps style).
+This script draws contours from a GeoTIFF file and output a GeoJSON file (with GSI Maps style).
 
 ## LiCSBAS_cum2tstxt.py
 
