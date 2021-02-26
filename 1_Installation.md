@@ -12,14 +12,15 @@ LiCSBAS needs following modules in Python3.
 - numpy
 - psutil
 - requests
+- shapely 
 - statsmodels
 
 ### Example 1. Using Anaconda
 
-One of the easiest ways to prepare the environment is installing **[Anaconda](https://www.anaconda.com/distribution/)**. Anaconda includes all required modules **except gdal**. After installing Anaconda, install gdal, e.g., by
+One of the easiest ways to prepare the environment is installing **[Anaconda](https://www.anaconda.com/distribution/)**. Anaconda includes all required modules **except gdal and shapely**. After installing Anaconda, install gdal and shapely, e.g., by
 
 ```bash
-conda install gdal
+conda install gdal shapely
 ```
 
 ### Example 2. Using Miniconda and LiCSBAS.yml
