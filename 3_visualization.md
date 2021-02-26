@@ -6,19 +6,29 @@ For more details of the commands, use -h option to see the usage.
 
 ```
 LiCSBAS_disp_img.py -i image_file -p par_file [-c cmap] [--cmin float]
-  [--cmax float] [--auto_crange float] [--cycle float] [--nodata float]
-  [--bigendian] [--png pngname] [--kmz kmzname]
+  [--cmax float] [--auto_crange float] [--n_color int] [--cycle float]
+  [--nodata float] [--bigendian] [--png pngname] [--kmz kmzname]
 
  -i  Input image file in float32, uint8, GeoTIFF, or NetCDF
  -p  Parameter file containing width and length (e.g., EQA.dem_par or mli.par)
      (Not required if input is GeoTIFF or NetCDF)
- -c  Colormap name (see below for available colormap)
-     - https://matplotlib.org/tutorials/colors/colormaps.html
-     - http://www.fabiocrameri.ch/colourmaps.php
-     - insar (GAMMA standard rainbow color for wrapped phase)
-     (Default: SCM.roma_r, reverse of SCM.roma)
+ -c  Colormap name (Default: SCM.roma_r, reverse of SCM.roma)
+     Available colormaps (all cmap can be reversed with "_r"):
+     - Matplotlib predefined name (e.g. viridis)
+       https://matplotlib.org/tutorials/colors/colormaps.html
+     - Scientific colour maps (e.g. SCM.roma)
+       http://www.fabiocrameri.ch/colourmaps.php
+     - Generic Mapping Tools (e.g. GMT.polar)
+       https://docs.generic-mapping-tools.org/dev/cookbook/cpts.html
+     - cmocean (e.g. cmocean.phase)
+       https://matplotlib.org/cmocean/
+     - colorcet (e.g. colorcet.CET_C1)
+       https://colorcet.holoviz.org/
+     - cm_insar (GAMMA standard rainbow color for wrapped phase)
+     - cm_isce (ISCE standard rainbow color for wrapped phase)
  --cmin|cmax    Min|max values of color (Default: None (auto))
  --auto_crange  % of color range used for automatic determination (Default: 99)
+ --n_color    Number of rgb quantization levels (Default: 256)
  --cycle        Value*2pi/cycle only if cyclic cmap (i.e., insar or SCM.*O*)
                 (Default: 3 (6pi/cycle))
  --nodata       Nodata value (only for float32) (Default: 0)
@@ -35,15 +45,15 @@ This script displays an image file.
 
 ```
 LiCSBAS_plot_ts.py [-i cum[_filt].h5] [--i2 cum*.h5] [-m yyyymmdd] [-d results_dir]
-    [-u U.geo] [-r x1:x2/y1:y2] [--ref_geo lon1/lon2/lat1/lat2] [-p x/y] 
-    [--p_geo lon/lat] [-c cmap] [--nomask] [--vmin float] [--vmax float] 
+    [-u U.geo] [-r x1:x2/y1:y2] [--ref_geo lon1/lon2/lat1/lat2] [-p x/y]
+    [--p_geo lon/lat] [-c cmap] [--nomask] [--vmin float] [--vmax float]
     [--auto_crange float] [--dmin float] [--dmax float] [--ylen float]
     [--ts_png pngfile]
 
  -i    Input cum hdf5 file (Default: ./cum_filt.h5 or ./cum.h5)
  --i2  Input 2nd cum hdf5 file
        (Default: cum.h5 if -i cum_filt.h5, otherwise none)
- -m    Reference (master) date for time series (Default: first date)
+ -m    Refereference (master) date for time series (Default: first date)
  -d    Directory containing noise indices (e.g., mask, coh_avg, etc.)
        (Default: "results" at the same dir as cum[_filt].h5)
  -u    Input U.geo file to show incidence angle (Default: ../GEOCml*/U.geo)
@@ -52,9 +62,8 @@ LiCSBAS_plot_ts.py [-i cum[_filt].h5] [--i2 cum*.h5] [-m yyyymmdd] [-d results_d
  --ref_geo   Initial reference area in geographical coordinates.
  -p    Initial selected point for time series plot (Default: ref point)
  --p_geo     Initial selected point in geographical coordinates.
- -c    Color map for velocity and cumulative displacement
-       - https://matplotlib.org/tutorials/colors/colormaps.html
-       - http://www.fabiocrameri.ch/colourmaps.php
+ -c    Color map for velocity and cumulative displacement.
+       See help of LiCSBAS_disp_img.py.
        (Default: SCM.roma_r, reverse of SCM.roma)
  --nomask     Not use mask (Default: use mask)
  --vmin|vmax  Min|max values of color for velocity map (Default: auto)
