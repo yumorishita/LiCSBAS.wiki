@@ -69,13 +69,24 @@ This script calculates velocity and its standard deviation from cum\*.h5 and out
 ## LiCSBAS_color_geotiff.py
 
 ```
-LiCSBAS_color_geotiff.py -i infile [-c cmap] [-o outfile] [--cmin float] [--cmax float] [--n_color int] [--no_colorbar]
+LiCSBAS_color_geotiff.py -i infile [-c cmap] [-o outfile]
+  [--cmin float] [--cmax float] [--n_color int] [--no_colorbar]
 
  -i  Input data GeoTIFF file
- -c  Colormap name (Default: SCM.roma_r. See below for available colormap)
-     - https://matplotlib.org/tutorials/colors/colormaps.html
-     - http://www.fabiocrameri.ch/colourmaps.php (e.g., SCM.roma)
-     - insar (n_color=16)
+ -c  Colormap name (Default: SCM.roma_r, reverse of SCM.roma)
+     Available colormaps (all cmap can be reversed with "_r"):
+     - Matplotlib predefined name (e.g. viridis)
+       https://matplotlib.org/tutorials/colors/colormaps.html
+     - Scientific colour maps (e.g. SCM.roma)
+       http://www.fabiocrameri.ch/colourmaps.php
+     - Generic Mapping Tools (e.g. GMT.polar)
+       https://docs.generic-mapping-tools.org/dev/cookbook/cpts.html
+     - cmocean (e.g. cmocean.phase)
+       https://matplotlib.org/cmocean/
+     - colorcet (e.g. colorcet.CET_C1)
+       https://colorcet.holoviz.org/
+     - cm_insar (GAMMA standard rainbow color for wrapped phase)
+     - cm_isce (ISCE standard rainbow color for wrapped phase)
  -o  Output colored GeoTIFF file (Default: [infile%.tif].cmap_cmin_cmax.tif)
  --cmin|cmax  Min|max values of color (Default: None (auto))
  --n_color    Number of rgb quantization levels (Default: 256)
