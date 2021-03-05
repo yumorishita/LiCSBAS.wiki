@@ -14,6 +14,7 @@ LiCSBAS needs following modules in Python3.
 - requests
 - shapely 
 - statsmodels
+- cupy (if use GPU)
 
 ### Example 1. Using Anaconda
 
