@@ -10,4 +10,5 @@
 3. [Visualisation Tools](https://github.com/yumorishita/LiCSBAS/wiki/3_visualization)
 4. [Other Tools](https://github.com/yumorishita/LiCSBAS/wiki/4_other_tools)
 5. [File Structure](https://github.com/yumorishita/LiCSBAS/wiki/file_structure)
-6. [日本語文書](https://github.com/yumorishita/LiCSBAS/wiki/japanese_doc)
+6. [Links](https://github.com/yumorishita/LiCSBAS/wiki/links)
+7. [日本語文書](https://github.com/yumorishita/LiCSBAS/wiki/japanese_doc)
