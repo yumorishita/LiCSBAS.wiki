@@ -22,25 +22,32 @@ end_step="16"	# 01-05, 11-16
 nlook="1"	# multilook factor, used in step02
 GEOCmldir="GEOCml${nlook}"	# If start from 11 or later after doing 03-05, use e.g., GEOCml${nlook}GACOSmaskclip
 n_para="" # Number of paralell processing in step 02-05,12,13,16. default: number of usable CPU
+gpu="n"	# y/n
 check_only="n" # y/n. If y, not run scripts and just show commands to be done
 
 logdir="log"
 log="$logdir/$(date +%Y%m%d%H%M)$(basename $0 .sh)_${start_step}_${end_step}.log"
 
 ### Optional steps (03-05) ###
+order_op03_05="03 04 05"	# can change order e.g., 05 03 04
 do03op_GACOS="n"	# y/n
-do04op_mask="n"	# y/n
+do04op_mask="y"	# y/n
 do05op_clip="y"	# y/n
-p04_mask_coh_thre=""	# e.g. 0.2
+p04_mask_coh_thre="0.1"	# e.g. 0.2
 p04_mask_range=""	# e.g. 10:100/20:200 (ix start from 0)
 p04_mask_range_file=""	# Name of file containing range list
 p05_clip_range=""	# e.g. 10:100/20:200 (ix start from 0)
 p05_clip_range_geo="14.03/14.22/40.78/40.90"	# e.g. 130.11/131.12/34.34/34.6 (in deg)
 
 ### Frequently used options. If blank, use default. ###
+p01_start_date="20160909"	# default: 20141001
+p01_end_date="20180508"	# default: today
+p01_get_gacos="n" # y/n 
 p11_unw_thre=""	# default: 0.3
 p11_coh_thre=""	# default: 0.05
 p12_loop_thre=""	# default: 1.5 rad
+p12_multi_prime="y"	# y/n. y recommended
+p12_rm_ifg_list=""	# List file containing ifgs to be manually removed
 p15_coh_thre=""	# default: 0.05
 p15_n_unw_r_thre=""	# default: 1.5
 p15_vstd_thre=""	# default: 100 mm/yr
@@ -54,18 +61,20 @@ p16_filtwidth_km=""	# default: 2 km
 p16_filtwidth_yr=""	# default: avg_interval*3 yr
 p16_deg_deramp=""	# 1, bl, or 2. default: no deramp
 p16_hgt_linear="n"	# y/n. default: n
+p16_hgt_min=""	# default: 200 (m)
+p16_hgt_max=""  # default: 10000 (m)
+p16_range=""	# e.g. 10:100/20:200 (ix start from 0)
+p16_range_geo=""	# e.g. 130.11/131.12/34.34/34.6 (in deg)
+p16_ex_range=""	# e.g. 10:100/20:200 (ix start from 0)
+p16_ex_range_geo=""	# e.g. 130.11/131.12/34.34/34.6 (in deg)
 
 ### Less frequently used options. If blank, use default. ###
 p01_frame="124D_04854_171313"	# e.g. 021D_04972_131213 
-p01_start_date="20160909"	# default: 20141001
-p01_end_date="20180508"	# default: today
-p01_get_gacos="n" # y/n 
 p01_n_para=""	# default: 4
 p02_GEOCdir=""	# default: GEOC
 p02_GEOCmldir=""	# default: GEOCml$nlook
-p02_frame=""	# e.g. 021D_04972_131213
+p02_freq=""	# default: 5.405e9 Hz
 p02_n_para=""   # default: # of usable CPU
-order_op03_05="03 04 05"	# can change order e.g., 05 03 04
 p03_inGEOCmldir=""	# default: $GEOCmldir
 p03_outGEOCmldir_suffix="" # default: GACOS
 p03_fillhole="y"	# y/n. default: n
@@ -85,7 +94,7 @@ p12_n_para=""	# default: # of usable CPU
 p13_GEOCmldir=""        # default: $GEOCmldir
 p13_TSdir=""    # default: TS_$GEOCmldir
 p13_inv_alg=""	# LS (default) or WLS
-p13_mem_size=""	# default: 4000 (MB)
+p13_mem_size=""	# default: 8000 (MB)
 p13_gamma=""	# default: 0.0001
 p13_n_para=""	# default: # of usable CPU
 p13_n_unw_r_thre=""	# defualt: 1
@@ -98,8 +107,6 @@ p15_vmax=""	# default: auto (mm/yr)
 p15_keep_isolated="n"	# y/n. default: n
 p15_noautoadjust="n" # y/n. default: n
 p16_TSdir=""    # default: TS_$GEOCmldir
-p16_hgt_min=""	# default: 200 (m)
-p16_hgt_max=""  # default: 10000 (m)
 p16_nomask="n"	# y/n. default: n
 p16_n_para=""   # default: # of usable CPU
 
@@ -136,7 +143,7 @@ if [ $start_step -le 02 -a $end_step -ge 02 ];then
     else p02_op="$p02_op -i GEOC"; fi
   if [ ! -z $p02_GEOCmldir ];then p02_op="$p02_op -o $p02_GEOCmldir"; fi
   if [ ! -z $nlook ];then p02_op="$p02_op -n $nlook"; fi
-  if [ ! -z $p02_frame ];then p02_op="$p02_op -f $p02_frame"; fi
+  if [ ! -z $p02_freq ];then p02_op="$p02_op --freq $p02_freq"; fi
   if [ ! -z $p02_n_para ];then p02_op="$p02_op --n_para $p02_n_para";
   elif [ ! -z $n_para ];then p02_op="$p02_op --n_para $n_para";fi
 
@@ -255,6 +262,8 @@ if [ $start_step -le 12 -a $end_step -ge 12 ];then
     else p12_op="$p12_op -d $GEOCmldir"; fi
   if [ ! -z $p12_TSdir ];then p12_op="$p12_op -t $p12_TSdir"; fi
   if [ ! -z $p12_loop_thre ];then p12_op="$p12_op -l $p12_loop_thre"; fi
+  if [ $p12_multi_prime == "y" ];then p12_op="$p12_op --multi_prime"; fi
+  if [ ! -z $p12_rm_ifg_list ];then p12_op="$p12_op --rm_ifg_list $p12_rm_ifg_list"; fi
   if [ ! -z $p12_n_para ];then p12_op="$p12_op --n_para $p12_n_para";
   elif [ ! -z $n_para ];then p12_op="$p12_op --n_para $n_para";fi
 
@@ -279,6 +288,7 @@ if [ $start_step -le 13 -a $end_step -ge 13 ];then
   if [ ! -z $p13_n_para ];then p13_op="$p13_op --n_para $p13_n_para"; fi
   if [ ! -z $p13_n_unw_r_thre ];then p13_op="$p13_op --n_unw_r_thre $p13_n_unw_r_thre"; fi
   if [ $p13_keep_incfile == "y" ];then p13_op="$p13_op --keep_incfile"; fi
+  if [ $gpu == "y" ];then p13_op="$p13_op --gpu"; fi
 
   if [ $check_only == "y" ];then
     echo "LiCSBAS13_sb_inv.py $p13_op"
@@ -293,6 +303,7 @@ if [ $start_step -le 14 -a $end_step -ge 14 ];then
   if [ ! -z $p14_TSdir ];then p14_op="$p14_op -t $p14_TSdir";
     else p14_op="$p14_op -t $TSdir"; fi
   if [ ! -z $p14_mem_size ];then p14_op="$p14_op --mem_size $p14_mem_size"; fi
+  if [ $gpu == "y" ];then p14_op="$p14_op --gpu"; fi
 
   if [ $check_only == "y" ];then
     echo "LiCSBAS14_vel_std.py $p14_op"
@@ -341,6 +352,10 @@ if [ $start_step -le 16 -a $end_step -ge 16 ];then
   if [ $p16_nomask == "y" ];then p16_op="$p16_op --nomask"; fi
   if [ ! -z $p16_n_para ];then p16_op="$p16_op --n_para $p16_n_para";
   elif [ ! -z $n_para ];then p16_op="$p16_op --n_para $n_para";fi
+  if [ ! -z $p16_range ];then p16_op="$p16_op --range $p16_range"; fi
+  if [ ! -z $p16_range_geo ];then p16_op="$p16_op --range_geo $p16_range_geo"; fi
+  if [ ! -z $p16_ex_range ];then p16_op="$p16_op --ex_range $p16_ex_range"; fi
+  if [ ! -z $p16_ex_range_geo ];then p16_op="$p16_op --ex_range_geo $p16_ex_range_geo"; fi
 
   if [ $check_only == "y" ];then
     echo "LiCSBAS16_filt_ts.py $p16_op"
