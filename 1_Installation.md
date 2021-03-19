@@ -12,7 +12,7 @@ LiCSBAS needs following modules in Python3.
 - numpy
 - psutil
 - requests
-- shapely 
+- shapely (optional, only for LiCSBAS_contour.py)
 - statsmodels
 - cupy (if use GPU)
 
