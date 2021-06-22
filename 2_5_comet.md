@@ -50,3 +50,12 @@ cp $FRAMEdir/metadata/*geo.hgt.tif ./
 cp $FRAMEdir/metadata/baselines ./
 ```
 
+## Batch Processing
+You may run the whole LiCSBAS procedure in JASMIN using LiCSAR command:
+```shell
+licsar2licsbas.sh $FRAME
+```
+with an optional reunwrapping procedure of multilooked data (Lazecky et al., IGARSS 2021), for example towards 1x1 km resolution:
+```shell
+licsar2licsbas.sh -M 10 $FRAME
+```
